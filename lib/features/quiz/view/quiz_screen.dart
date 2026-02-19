@@ -17,8 +17,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 1));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 1),
+    );
   }
 
   @override
@@ -40,9 +41,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     final question = quizState.currentQuestion;
 
     if (question == null) {
-      return const Scaffold(
-        body: Center(child: Text("No Questions Loaded")),
-      );
+      return const Scaffold(body: Center(child: Text("No Questions Loaded")));
     }
 
     // Use cached options to prevent reshuffling on timer tick
@@ -52,7 +51,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       body: Container(
-        
         child: Stack(
           children: [
             SafeArea(
@@ -62,12 +60,17 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   // Header with Glassmorphism chips
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 12),
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _buildGlassChip(
-                            Icons.star_rounded, "${quizState.score}", Colors.amber),
+                          Icons.star_rounded,
+                          "${quizState.score}",
+                          Colors.amber,
+                        ),
                         Text(
                           "TriviaX",
                           style: TextStyle(
@@ -77,8 +80,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                             letterSpacing: 1,
                           ),
                         ),
-                        _buildGlassChip(Icons.favorite_rounded,
-                            "${quizState.lives}", Colors.redAccent),
+                        _buildGlassChip(
+                          Icons.favorite_rounded,
+                          "${quizState.lives}",
+                          Colors.redAccent,
+                        ),
                       ],
                     ),
                   ),
@@ -91,7 +97,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                       child: LinearProgressIndicator(
                         minHeight: 8,
                         value: quizState.timeLeft / 15.0,
-                        backgroundColor: isDark ? Colors.white24 : Colors.black12,
+                        backgroundColor: isDark
+                            ? Colors.white24
+                            : Colors.black12,
                         valueColor: AlwaysStoppedAnimation<Color>(
                           quizState.timeLeft < 5
                               ? Colors.redAccent
@@ -108,9 +116,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                     child: Text(
                       "Question ${quizState.currentIndex + 1} / ${quizState.questions.length}",
                       style: TextStyle(
-                          color: isDark ? Colors.white70 : Colors.deepPurple.shade700,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600),
+                        color: isDark
+                            ? Colors.white70
+                            : Colors.deepPurple.shade700,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
 
@@ -179,9 +190,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                         onPressed: () {
                           quizController.nextQuestion();
                         },
-                        child: const Text("Next Question",
-                            style: TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.bold)),
+                        child: const Text(
+                          "Next Question",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                 ],
@@ -197,7 +212,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   Colors.green,
                   Colors.blue,
                   Colors.pink,
-                  Colors.orange
+                  Colors.orange,
                 ],
               ),
             ),
@@ -218,9 +233,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             : Colors.deepPurple.withOpacity(0.05),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-            color: isDark
-                ? Colors.white.withOpacity(0.3)
-                : Colors.deepPurple.withOpacity(0.1)),
+          color: isDark
+              ? Colors.white.withOpacity(0.3)
+              : Colors.deepPurple.withOpacity(0.1),
+        ),
       ),
       child: Row(
         children: [
@@ -228,9 +244,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           const SizedBox(width: 6),
           Text(
             label,
-            style: TextStyle(
-                color: textColor,
-                fontWeight: FontWeight.bold),
+            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
           ),
         ],
       ),
@@ -283,9 +297,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           boxShadow: isSelected || (isAnswered && isCorrect)
               ? [
                   BoxShadow(
-                      color: borderColor.withOpacity(0.4),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2))
+                    color: borderColor.withOpacity(0.4),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
                 ]
               : [],
         ),

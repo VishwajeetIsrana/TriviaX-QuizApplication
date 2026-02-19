@@ -17,8 +17,9 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
   void initState() {
     super.initState();
 
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 3));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 3),
+    );
 
     /// Start celebration if score is good
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -42,14 +43,14 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final textColor = isDark ? Colors.white : Colors.deepPurple.shade900;
     final quizState = ref.watch(quizControllerProvider);
     final quizController = ref.read(quizControllerProvider.notifier);
-
-    bool isWinner = quizState.score >= 50;
-
+    bool isWinner = quizState.score >= 0.5 * quizState.questions.length;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: Text("Quiz Result",
-            style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
+        title: Text(
+          "Quiz Result",
+          style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
@@ -79,7 +80,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   Colors.green,
                   Colors.blue,
                   Colors.pink,
-                  Colors.orange
+                  Colors.orange,
                 ],
               ),
             ),
@@ -98,7 +99,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                             : Colors.white,
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                            color: isDark ? Colors.white24 : Colors.black12),
+                          color: isDark ? Colors.white24 : Colors.black12,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.1),
@@ -120,15 +122,20 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                           Text(
                             "Quiz Completed!",
                             style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: textColor),
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
+                            ),
                           ),
                           const SizedBox(height: 20),
                           Text(
                             "Your Score",
-                            style:
-                                TextStyle(fontSize: 16, color: isDark ? Colors.white70 : Colors.deepPurple.shade700),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: isDark
+                                  ? Colors.white70
+                                  : Colors.deepPurple.shade700,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           Text(
@@ -167,16 +174,21 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                           foregroundColor: Colors.deepPurple,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                           elevation: 5,
                         ),
                         onPressed: () {
                           quizController.resetQuiz();
                           Navigator.popUntil(context, (route) => route.isFirst);
                         },
-                        child: const Text("Play Again",
-                            style: TextStyle(
-                                fontSize: 18, fontWeight: FontWeight.bold)),
+                        child: const Text(
+                          "Play Again",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
 
@@ -188,17 +200,24 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           foregroundColor: textColor,
-                          side: BorderSide(color: isDark ? Colors.white70 : Colors.deepPurple.shade200),
+                          side: BorderSide(
+                            color: isDark
+                                ? Colors.white70
+                                : Colors.deepPurple.shade200,
+                          ),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16)),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                         ),
                         onPressed: () {
                           quizController.resetQuiz();
                           Navigator.popUntil(context, (route) => route.isFirst);
                         },
-                        child: const Text("Go Home",
-                            style: TextStyle(fontSize: 18)),
+                        child: const Text(
+                          "Go Home",
+                          style: TextStyle(fontSize: 18),
+                        ),
                       ),
                     ),
                   ],
